@@ -19,13 +19,7 @@ export default function BottomNav() {
             to={tab.to}
             className={({ isActive }) =>
               `flex-1 flex flex-col items-center justify-center py-2 min-h-touch transition-colors ${
-                tab.isPrimary && isActive
-                  ? 'text-primary bg-primary-50'
-                  : tab.isPrimary
-                    ? 'text-primary'
-                    : isActive
-                      ? 'text-primary'
-                      : 'text-neutral-muted'
+                isActive ? 'text-primary bg-primary-50' : 'text-neutral-muted'
               }`
             }
           >
