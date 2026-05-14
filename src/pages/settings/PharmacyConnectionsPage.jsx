@@ -85,7 +85,7 @@ export default function PharmacyConnectionsPage() {
     }
   };
 
-  const handleCopyCode = () => {
+  const handleCopyCode = () => { 
     if (!generatedCode) return;
     navigator.clipboard.writeText(generatedCode).catch(() => {});
     showToast({ message: 'Code copied to clipboard.', type: 'success' });
