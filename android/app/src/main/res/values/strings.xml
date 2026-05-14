@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MedSync Pro</string>
+    <string name="title_activity_main">MedSync Pro</string>
+    <string name="package_name">com.medsyncpro.app</string>
+    <string name="custom_url_scheme">com.medsyncpro.app</string>
+</resources>

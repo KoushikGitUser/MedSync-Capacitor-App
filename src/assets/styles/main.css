@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Top safe-area (notch/status bar) inherits this colour */
+    background-color: #1B6B93;
+    height: 100%;
+  }
+  body {
+    @apply bg-neutral-bg text-neutral-text;
+    height: 100%;
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white font-semibold py-3 px-6 rounded-lg min-h-touch min-w-touch active:bg-primary-700 disabled:opacity-50 transition-colors;
+  }
+  .btn-success {
+    @apply bg-success text-white font-semibold py-3 px-6 rounded-lg min-h-touch min-w-touch active:bg-success-dark disabled:opacity-50 transition-colors;
+  }
+  .btn-danger {
+    @apply bg-danger text-white font-semibold py-3 px-6 rounded-lg min-h-touch min-w-touch active:bg-danger-dark disabled:opacity-50 transition-colors;
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary font-semibold py-3 px-6 rounded-lg min-h-touch min-w-touch active:bg-primary-50 disabled:opacity-50 transition-colors;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm p-4 mb-3;
+  }
+  .input-field {
+    @apply w-full border border-neutral-border rounded-lg px-4 py-3 text-body-min focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary;
+  }
+}

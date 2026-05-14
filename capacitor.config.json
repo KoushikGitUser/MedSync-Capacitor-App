@@ -1,0 +1,18 @@
+{
+  "appId": "com.medsyncpro.app",
+  "appName": "MedSync Pro",
+  "webDir": "dist",
+  "server": {
+    "url": "http://localhost:5173",
+    "cleartext": true,
+    "androidScheme": "http",
+    "iosScheme": "https"
+  },
+  "plugins": {
+    "CapacitorSQLite": {
+      "iosDatabaseLocation": "Library/CapacitorDatabase",
+      "iosIsEncryption": false,
+      "androidIsEncryption": false
+    }
+  }
+}

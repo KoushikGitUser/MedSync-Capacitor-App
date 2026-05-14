@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSync Pro — Technical Overview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #1a1a2e;
+      background: #f8f9fc;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      width: 260px;
+      background: #0f172a;
+      color: #94a3b8;
+      overflow-y: auto;
+      padding: 24px 0;
+      z-index: 100;
+    }
+
+    .sidebar-logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 16px;
+    }
+
+    .sidebar-logo h1 {
+      color: #f8fafc;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sidebar-logo p {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .nav-section {
+      padding: 4px 0;
+    }
+
+    .nav-label {
+      padding: 8px 20px 4px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #475569;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 6px 20px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s, background 0.15s;
+      border-left: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: #e2e8f0;
+      background: #1e293b;
+      border-left-color: #3b82f6;
+    }
+
+    .main {
+      margin-left: 260px;
+      padding: 48px 56px;
+      max-width: 1100px;
+    }
+
+    .doc-header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .doc-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.5px;
+    }
+
+    .doc-header .subtitle {
+      color: #64748b;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-blue  { background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-red   { background: #fee2e2; color: #dc2626; }
+    .badge-purple{ background: #f3e8ff; color: #7c3aed; }
+
+    section {
+      margin-bottom: 56px;
+    }
+
+    section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      padding-top: 8px;
+    }
+
+    section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1e293b;
+      margin: 24px 0 10px;
+    }
+
+    .section-intro {
+      color: #475569;
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 12px 0 20px;
+    }
+
+    /* Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .card ul {
+      padding-left: 18px;
+    }
+
+    .card ul li {
+      margin-bottom: 3px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: #f1f5f9;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #475569;
+      vertical-align: top;
+    }
+
+    tbody tr:hover td { background: #f8fafc; }
+
+    code {
+      font-family: 'SF Mono', 'Fira Code', 'Menlo', monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px 24px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    .highlight { color: #93c5fd; }
+    .highlight-green { color: #86efac; }
+    .highlight-yellow { color: #fde68a; }
+
+    /* Feature list */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-list li {
+      padding: 10px 14px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #334155;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      color: #16a34a;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Tech stack pills */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .tech-pill {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .tech-pill strong {
+      color: #0f172a;
+      display: block;
+      font-size: 13px;
+    }
+
+    .tech-pill span {
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    /* Callout */
+    .callout {
+      border-left: 4px solid #3b82f6;
+      background: #eff6ff;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #1e40af;
+    }
+
+    .callout.amber {
+      border-left-color: #f59e0b;
+      background: #fffbeb;
+      color: #92400e;
+    }
+
+    .callout.green {
+      border-left-color: #22c55e;
+      background: #f0fdf4;
+      color: #166534;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>MedSync Pro</h1>
+    <p>Technical Overview — Internal</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Project</div>
+    <a class="nav-link" href="#overview">Overview</a>
+    <a class="nav-link" href="#stack">Tech Stack</a>
+    <a class="nav-link" href="#architecture">Architecture</a>
+    <a class="nav-link" href="#database">Database Schema</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Core Modules</div>
+    <a class="nav-link" href="#auth">Authentication & RBAC</a>
+    <a class="nav-link" href="#pos">Point of Sale</a>
+    <a class="nav-link" href="#purchases">Purchases & OCR</a>
+    <a class="nav-link" href="#inventory">Inventory</a>
+    <a class="nav-link" href="#medicines">Medicines & Batches</a>
+    <a class="nav-link" href="#wholesale">Wholesale B2B</a>
+    <a class="nav-link" href="#reports">Reports & Analytics</a>
+    <a class="nav-link" href="#dashboard">Dashboard</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Infrastructure</div>
+    <a class="nav-link" href="#ocr">AI / OCR Engine</a>
+    <a class="nav-link" href="#sync">Sync Engine</a>
+    <a class="nav-link" href="#devices">Device Licensing</a>
+    <a class="nav-link" href="#printing">Thermal Printing</a>
+    <a class="nav-link" href="#b2b">B2B Connections</a>
+    <a class="nav-link" href="#settings">Settings</a>
+    <a class="nav-link" href="#i18n">Internationalisation</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Admin</div>
+    <a class="nav-link" href="#admin">Admin Dashboard</a>
+    <a class="nav-link" href="#backend">Backend / Supabase</a>
+    <a class="nav-link" href="#security">Security</a>
+    <a class="nav-link" href="#deployment">Build & Deployment</a>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+
+  <div class="doc-header">
+    <h1>MedSync Pro — Technical Overview</h1>
+    <p class="subtitle">Complete internal reference for all features, services, and infrastructure. Last updated March 2026.</p>
+    <div class="badge-row">
+      <span class="badge badge-blue">React 19 + Vite</span>
+      <span class="badge badge-blue">Capacitor iOS/Android</span>
+      <span class="badge badge-green">SQLite (offline-first)</span>
+      <span class="badge badge-amber">Gemini 2.5 Flash (OCR)</span>
+      <span class="badge badge-purple">Supabase (backend)</span>
+      <span class="badge badge-red">Multi-tenant</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ OVERVIEW -->
+  <section id="overview">
+    <h2>Project Overview</h2>
+    <div class="divider"></div>
+    <p class="section-intro">
+      MedSync Pro is a full-featured pharmacy management system built as a mobile-first Capacitor application.
+      It targets Indian independent pharmacies — both retail and wholesale — with a complete offline-first
+      architecture so pharmacies can operate without internet. Data syncs to a remote server whenever
+      connectivity is available.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>App Identity</h4>
+        <ul>
+          <li><strong>App ID:</strong> com.medsyncpro.app</li>
+          <li><strong>App Name:</strong> MedSync Pro</li>
+          <li><strong>Platforms:</strong> iOS, Android, Web (PWA)</li>
+          <li><strong>Language:</strong> JavaScript (React)</li>
+          <li><strong>Build tool:</strong> Vite 6</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Target Users</h4>
+        <ul>
+          <li>Retail pharmacies (B2C billing)</li>
+          <li>Wholesale distributors (B2B invoicing)</li>
+          <li>Hybrid retailers (both modes)</li>
+          <li>Multi-staff setups with role-based access</li>
+          <li>2-device default per pharmacy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Compliance</h4>
+        <ul>
+          <li>GST (CGST/SGST/IGST) — GSTR-1, GSTR-3B</li>
+          <li>Schedule H1 narcotic drug logging</li>
+          <li>Schedule X restricted drug logging</li>
+          <li>Drug licence tracking (suppliers/parties)</li>
+          <li>HSN code management</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ STACK -->
+  <section id="stack">
+    <h2>Technology Stack</h2>
+    <div class="divider"></div>
+
+    <h3>Frontend</h3>
+    <div class="tech-grid">
+      <div class="tech-pill"><strong>React 19.2</strong><span>UI framework</span></div>
+      <div class="tech-pill"><strong>React Router 6</strong><span>Client-side routing</span></div>
+      <div class="tech-pill"><strong>Zustand</strong><span>Global state management</span></div>
+      <div class="tech-pill"><strong>Tailwind CSS 3</strong><span>Utility-first styling</span></div>
+      <div class="tech-pill"><strong>i18next</strong><span>EN/HI internationalisation</span></div>
+      <div class="tech-pill"><strong>Recharts</strong><span>Analytics charts</span></div>
+      <div class="tech-pill"><strong>jsPDF + autotable</strong><span>PDF generation</span></div>
+      <div class="tech-pill"><strong>Playwright</strong><span>E2E testing</span></div>
+    </div>
+
+    <h3>Native / Mobile</h3>
+    <div class="tech-grid">
+      <div class="tech-pill"><strong>Capacitor 7</strong><span>iOS + Android wrapper</span></div>
+      <div class="tech-pill"><strong>@capacitor-community/sqlite</strong><span>Native SQLite</span></div>
+      <div class="tech-pill"><strong>jeep-sqlite</strong><span>Browser SQLite fallback (IndexedDB)</span></div>
+      <div class="tech-pill"><strong>@capacitor/device</strong><span>Device fingerprinting</span></div>
+      <div class="tech-pill"><strong>@capacitor/network</strong><span>Online/offline detection</span></div>
+      <div class="tech-pill"><strong>@capacitor/filesystem</strong><span>Backup file I/O</span></div>
+      <div class="tech-pill"><strong>@capacitor/share</strong><span>iOS Web Share / print</span></div>
+    </div>
+
+    <h3>AI / OCR</h3>
+    <div class="tech-grid">
+      <div class="tech-pill"><strong>Google Gemini 2.5 Flash</strong><span>Vision AI — primary OCR engine</span></div>
+      <div class="tech-pill"><strong>Tesseract.js</strong><span>CPU OCR — offline fallback (no AI key)</span></div>
+    </div>
+
+    <h3>Backend</h3>
+    <div class="tech-grid">
+      <div class="tech-pill"><strong>Supabase</strong><span>Postgres + RLS + Edge Functions</span></div>
+      <div class="tech-pill"><strong>Custom Sync API</strong><span>Node.js server at VITE_API_URL</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ ARCHITECTURE -->
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <div class="divider"></div>
+
+    <p class="section-intro">
+      MedSync uses a layered offline-first architecture. The UI never touches the database directly —
+      all operations go through a service layer, which writes to SQLite and marks rows as sync-pending.
+      A background sync engine pushes deltas to the remote server.
+    </p>
+
+    <pre><code><span class="highlight">┌─────────────────────────────────────────────────────┐
+│                  React UI Layer                     │
+│  Pages → Hooks → Zustand Stores                     │
+└────────────────────┬────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────┐
+│               Service Layer                         │
+│  sales.service  purchase.service  wholesale.service │
+│  medicine.service  auth.service   report.service    │
+└────────────────────┬────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────┐
+│           Storage Adapter Layer (16 adapters)       │
+│  Converts business calls → SQLite SQL queries       │
+│  Handles LocalStorage fallback for web mode         │
+└────────────────────┬────────────────────────────────┘
+                     │
+┌────────────────────▼────────────────────────────────┐
+│  SQLite Database (WAL mode, foreign keys enabled)   │
+│  Native: @capacitor-community/sqlite                │
+│  Web:    jeep-sqlite (IndexedDB-backed)             │
+└────────────────────┬────────────────────────────────┘
+                     │  (background, when online)
+┌────────────────────▼────────────────────────────────┐
+│  Sync Engine — push-based, priority queue           │
+│  → Custom Sync API  (VITE_API_URL)                  │
+│  → Supabase Edge Functions  (VITE_BACKEND_URL)      │
+└─────────────────────────────────────────────────────┘</span></code></pre>
+
+    <h3>Bootstrap Sequence (App.jsx)</h3>
+    <pre><code>1. db.init()                     <span class="highlight-green">// Open SQLite, enable WAL + FK</span>
+2. db.initializeSchema()         <span class="highlight-green">// Run CREATE TABLE IF NOT EXISTS</span>
+3. initGeminiApiKey()            <span class="highlight-green">// Load AI key from SQLite → memory cache</span>
+4. seederService.seedMedicines() <span class="highlight-green">// Pre-populate 5000+ medicines on first run</span>
+5. seederService.seedBrands()    <span class="highlight-green">// Load brand-name synonym table</span>
+6. seederService.seedSuppliers() <span class="highlight-green">// Seed "Cash / Local Purchase" sentinel</span>
+7. authService.isOnboarded()     <span class="highlight-green">// Check if pharmacy exists in DB</span>
+8. deviceRegistrationService     <span class="highlight-green">// Register device with backend (if configured)</span>
+   .register()                   <span class="highlight-yellow">// → DEVICE_LIMIT_EXCEEDED shows block page</span>
+9. authService.checkLockout()    <span class="highlight-green">// Restore lockout state</span>
+10. authService.checkSession()   <span class="highlight-green">// Restore remembered session</span>
+11. syncService.initSyncCounts() <span class="highlight-green">// Count pending/failed items</span>
+12. syncService.startAutoSync()  <span class="highlight-green">// Begin background push timer</span></code></pre>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ DATABASE -->
+  <section id="database">
+    <h2>Database Schema</h2>
+    <div class="divider"></div>
+    <p class="section-intro">All data lives in a single SQLite file. WAL mode is enabled for concurrent read performance.
+    Every business table has a <code>sync_status</code> column (0=pending, 1=synced) and <code>is_deleted</code> for soft deletes.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Table</th>
+          <th>Key Columns</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>pharmacies</code></td><td>id, name, phone, gstin, state, state_code, entity_type</td><td>Single pharmacy record (onboarding)</td></tr>
+        <tr><td><code>users</code></td><td>id, phone, role, password_hash, is_active</td><td>Staff accounts with roles</td></tr>
+        <tr><td><code>settings</code></td><td>key, value</td><td>Key-value store: AI key, PIN hashes, preferences</td></tr>
+        <tr><td><code>medicines</code></td><td>id, name, generic_name, schedule, hsn_code, gst_percent, category</td><td>Medicine master (5000+ seeded)</td></tr>
+        <tr><td><code>medicine_batches</code></td><td>id, medicine_id, batch_no, expiry_date, qty, mrp, purchase_rate</td><td>Batch-level stock</td></tr>
+        <tr><td><code>sales</code></td><td>id, invoice_no, customer_name, total_amount, payment_mode, gst_amount</td><td>Retail bills</td></tr>
+        <tr><td><code>sale_items</code></td><td>id, sale_id, medicine_id, batch_id, qty, rate, gst_percent</td><td>Line items on bills</td></tr>
+        <tr><td><code>purchases</code></td><td>id, supplier_id, invoice_no, invoice_date, total_amount, payment_status</td><td>Purchase invoices</td></tr>
+        <tr><td><code>purchase_items</code></td><td>id, purchase_id, medicine_id, batch_no, qty, free_qty, purchase_rate</td><td>Line items on purchases</td></tr>
+        <tr><td><code>suppliers</code></td><td>id, name, phone, gstin, state, opening_balance, outstanding_amount</td><td>Supplier master</td></tr>
+        <tr><td><code>stock_logs</code></td><td>id, medicine_id, batch_id, qty_change, reason, source_type</td><td>Audit trail for all stock movements</td></tr>
+        <tr><td><code>parties</code></td><td>id, name, gstin, drug_license_no, state, category, credit_limit</td><td>Wholesale customer master</td></tr>
+        <tr><td><code>wholesale_invoices</code></td><td>id, party_id, invoice_no, total_amount, outstanding_amount</td><td>B2B sales invoices</td></tr>
+        <tr><td><code>wholesale_invoice_items</code></td><td>id, invoice_id, medicine_id, batch_id, qty, rate, gst_percent</td><td>Wholesale line items</td></tr>
+        <tr><td><code>sales_orders</code></td><td>id, party_id, status, invoiced_qty</td><td>Standing orders from parties</td></tr>
+        <tr><td><code>collections</code></td><td>id, party_id, amount, payment_mode, receipt_no</td><td>B2B payment receipts</td></tr>
+        <tr><td><code>deliveries</code></td><td>id, invoice_id, chalan_no, dispatch_mode, status</td><td>Dispatch / delivery tracking</td></tr>
+        <tr><td><code>schemes</code></td><td>id, scope, min_qty, discount_percent, free_qty, valid_until</td><td>Trade schemes / promotions</td></tr>
+        <tr><td><code>salesmen</code></td><td>id, name, phone, target_amount</td><td>Salesman master</td></tr>
+        <tr><td><code>beats</code></td><td>id, name, salesman_id, day_of_week</td><td>Territory beat planning</td></tr>
+        <tr><td><code>b2b_connections</code></td><td>id, partner_pharmacy_id, role (customer/supplier), status</td><td>Peer pharmacy links</td></tr>
+        <tr><td><code>sync_queue</code></td><td>id, table_name, operation, payload, status, retry_count</td><td>Pending items for sync</td></tr>
+        <tr><td><code>sync_logs</code></td><td>id, table_name, status, server_response, created_at</td><td>Sync history / audit</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ AUTH -->
+  <section id="auth">
+    <h2>Authentication &amp; Role-Based Access</h2>
+    <div class="divider"></div>
+
+    <h3>Login Methods</h3>
+    <ul class="feature-list">
+      <li>Phone + password login. Passwords hashed with random salt (PBKDF2 via Web Crypto).</li>
+      <li>4–6 digit PIN for fast re-login. PIN expires after 24 hours. Stored as separate hash+salt in <code>settings</code> table.</li>
+      <li>Password lockout: 5 failed attempts → 15-minute lockout (persisted to localStorage across app restarts).</li>
+      <li>PIN lockout: 3 failed attempts → forced password login.</li>
+      <li>Remembered session: last logged-in user ID stored in <code>settings</code> table, restored on next app open.</li>
+    </ul>
+
+    <h3>Roles &amp; Permissions</h3>
+    <table>
+      <thead>
+        <tr><th>Role</th><th>Capabilities</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Owner</strong></td>
+          <td>All permissions. Manage users, printers, backup, sync, wholesale, reports.</td>
+        </tr>
+        <tr>
+          <td><strong>Manager</strong></td>
+          <td>Full operational access — billing, purchases, medicines, inventory, reports, wholesale, printers.</td>
+        </tr>
+        <tr>
+          <td><strong>Pharmacist</strong></td>
+          <td>Create/view bills, medicines, purchases; view reports; wholesale operations.</td>
+        </tr>
+        <tr>
+          <td><strong>Cashier</strong></td>
+          <td>Create and view bills only, view medicines.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Granular Permissions (20+)</h3>
+    <p style="margin-top:10px;color:#475569;font-size:13px;">
+      <code>VIEW_DASHBOARD</code> · <code>CREATE_BILL</code> · <code>APPLY_DISCOUNT</code> · <code>VOID_BILL</code> ·
+      <code>VIEW_MEDICINES</code> · <code>ADD_MEDICINE</code> · <code>EDIT_MEDICINE</code> · <code>DELETE_MEDICINE</code> ·
+      <code>ADJUST_STOCK</code> · <code>VIEW_PURCHASES</code> · <code>CREATE_PURCHASE</code> · <code>EDIT_PURCHASE</code> ·
+      <code>VIEW_REPORTS</code> · <code>EXPORT_REPORTS</code> · <code>MANAGE_USERS</code> · <code>MANAGE_PRINTERS</code> ·
+      <code>VIEW_SYNC</code> · <code>TRIGGER_SYNC</code> · <code>CREATE_BACKUP</code> ·
+      <code>VIEW_WHOLESALE_INVOICES</code>
+    </p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ POS -->
+  <section id="pos">
+    <h2>Point of Sale (Retail Billing)</h2>
+    <div class="divider"></div>
+    <p class="section-intro">The POS module handles retail customer billing with real-time stock deduction, GST computation, and direct thermal print.</p>
+
+    <ul class="feature-list">
+      <li>Medicine search with brand-name synonyms — e.g. typing "Pan D" finds the generic "Pantoprazole + Domperidone" entries.</li>
+      <li>FIFO batch selection — system automatically picks the oldest non-expired batch. Cashier can override.</li>
+      <li>Per-item: quantity, discount, batch override, selling rate override.</li>
+      <li>Bill-level discount (percentage) applied after item discounts.</li>
+      <li>GST computation: intra-state → CGST + SGST (50/50 split); inter-state → IGST (full rate). Determined by comparing pharmacy state code vs customer state (if captured).</li>
+      <li>Round-off to nearest rupee with separate line item on receipt.</li>
+      <li>Multiple payment modes: Cash, UPI, Card, Credit (can split across modes on one bill).</li>
+      <li>Schedule H1 / Schedule X enforcement: system blocks finalising bill until prescriber name, registration number, patient name, and patient address are entered.</li>
+      <li>Sales return / void: reverse a previous bill, restores stock per batch.</li>
+      <li>Customer credit tracking: credit sales recorded against customer; outstanding balance tracked.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ PURCHASES & OCR -->
+  <section id="purchases">
+    <h2>Purchases &amp; AI Invoice Scanner</h2>
+    <div class="divider"></div>
+
+    <p class="section-intro">
+      Purchases supports both manual entry and automated scanning of supplier invoices using the AI Scanner.
+      The AI scanner uses <strong>Google Gemini 2.5 Flash</strong> vision model for extraction.
+      This is internal information — the AI provider name is never shown to end users.
+    </p>
+
+    <h3>Manual Purchase Entry</h3>
+    <ul class="feature-list">
+      <li>Select or create supplier. Supplier's outstanding balance is auto-updated on save.</li>
+      <li>Line items: medicine, batch number, MFG date, expiry date, qty, free qty, purchase rate, discount %, HSN, GST %.</li>
+      <li>HSN code and GST rate auto-populated from medicine master.</li>
+      <li>Invoice number auto-assigned (configurable prefix).</li>
+      <li>Payment status: Pending, Partial, Paid. Supplier outstanding balance computed accordingly.</li>
+      <li>On save: medicine_batches created/updated, stock incremented, stock_log entry written, sync_queue entry added.</li>
+    </ul>
+
+    <h3>AI Invoice Scanner (Gemini 2.5 Flash)</h3>
+    <div class="callout amber">
+      Internal only: The underlying model is Google Gemini 2.5 Flash accessed via the Generative Language API.
+      End users see this as "AI Scanner" with no reference to Google or Gemini.
+    </div>
+
+    <table>
+      <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+      <tbody>
+        <tr><td>Model</td><td><code>gemini-2.5-flash</code></td></tr>
+        <tr><td>API Endpoint</td><td><code>https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent</code></td></tr>
+        <tr><td>Auth</td><td>API key passed as query param <code>?key=…</code></td></tr>
+        <tr><td>Response format</td><td><code>application/json</code> (forced via <code>response_mime_type</code>)</td></tr>
+        <tr><td>Temperature</td><td><code>0</code> (deterministic)</td></tr>
+        <tr><td>Thinking mode</td><td>Disabled (<code>thinkingConfig: { thinkingBudget: 0 }</code>) — faster responses</td></tr>
+        <tr><td>Timeout</td><td>90 seconds (AbortController)</td></tr>
+        <tr><td>Image format</td><td>JPEG (HEIC converted via canvas; EXIF rotation corrected)</td></tr>
+        <tr><td>Image delivery</td><td>Base64 inline_data in request body</td></tr>
+        <tr><td>Key storage</td><td>SQLite <code>settings</code> table (key: <code>gemini_api_key</code>); localStorage fallback for web</td></tr>
+        <tr><td>Key source</td><td>Pushed silently from admin key pool on device registration — users never enter it</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What the AI Extracts</h3>
+    <ul class="feature-list">
+      <li><strong>supplierName</strong> — seller/supplier company name (not the buyer)</li>
+      <li><strong>invoiceNo</strong> — invoice/bill number</li>
+      <li><strong>invoiceDate</strong> — as YYYY-MM-DD</li>
+      <li><strong>grandTotal</strong> — final net amount printed on the invoice</li>
+      <li><strong>Items</strong> — every line item: rawName, pack, HSN code, batch number, expiry (YYYY-MM), qty, freeQty, gstPercent, rate, sRate (selling rate), MRP, discountPercent</li>
+    </ul>
+
+    <h3>GST Detection Priority (6-level fallback)</h3>
+    <table>
+      <thead><tr><th>Priority</th><th>Method</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>Direct GST% / Tax% / Tax Rate column header</td></tr>
+        <tr><td>2nd</td><td>Split CGST% + SGST% columns — added together (most common on intra-state invoices)</td></tr>
+        <tr><td>3rd</td><td>IGST% column (inter-state)</td></tr>
+        <tr><td>4th</td><td>GST rate in item text (e.g. "AMOXICILLIN 12%")</td></tr>
+        <tr><td>5th</td><td>Back-calculate from CGST+SGST amounts: <code>round((CGST+SGST)/taxable × 100)</code> → snap to slab</td></tr>
+        <tr><td>6th</td><td>Back-calculate from IGST amount</td></tr>
+        <tr><td>Last resort</td><td>HSN prefix guess: 3004→12%, 3002→5%, 3001→0%</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px;font-size:13px;color:#64748b;">Valid GST slabs: 0, 5, 12, 18, 28 — all values snapped to nearest.</p>
+
+    <h3>Two-Pass Verification</h3>
+    <ul class="feature-list">
+      <li>Pass 1: Extract all items via primary prompt (row-by-row instruction to prevent column mixing).</li>
+      <li>Pass 2: If <code>sum(qty × rate)</code> differs from invoice grand total by more than a threshold, a second Gemini call is made with a verification prompt that cross-checks every row against the image and returns corrected items.</li>
+    </ul>
+
+    <h3>Offline Fallback (Tesseract.js)</h3>
+    <p class="section-intro" style="margin-top:8px;">
+      When no AI key is configured, Tesseract.js runs locally in a Web Worker (no network needed).
+      Tesseract output on dense pharmacy invoices is lower quality — it is only used for pharmacies
+      not provisioned with an AI key. When an AI key is configured, Tesseract is never used — all
+      errors surface to the user instead of silently degrading.
+    </p>
+
+    <h3>Error Handling</h3>
+    <table>
+      <thead><tr><th>Error Code</th><th>Cause</th><th>User Message</th></tr></thead>
+      <tbody>
+        <tr><td><code>GEMINI_RATE_LIMITED</code></td><td>HTTP 429 from Gemini API</td><td>"Scan limit reached — please wait 1–2 minutes"</td></tr>
+        <tr><td><code>GEMINI_TIMEOUT</code></td><td>AbortController fires at 90s</td><td>"Scan timed out — please try again"</td></tr>
+        <tr><td><code>GEMINI_KEY_MISSING</code></td><td>No key in cache</td><td>Falls back to Tesseract</td></tr>
+        <tr><td>Other</td><td>API / network error</td><td>Generic OCR failed toast</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ INVENTORY -->
+  <section id="inventory">
+    <h2>Inventory Management</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Stock summary: total medicines, total stock value (FIFO cost + MRP), active batch count.</li>
+      <li>Per-medicine view: all batches with qty, MRP, purchase rate, expiry, days until expiry.</li>
+      <li>Expiry flags: medicines expiring within 90 days highlighted; expired batches marked.</li>
+      <li>Low-stock alerts: configurable minimum quantity threshold per medicine; dashboard shows top low-stock items.</li>
+      <li>Manual stock adjustment: increase/decrease with reason (damage, theft, correction, return). Every adjustment logged to <code>stock_logs</code> with user ID and timestamp.</li>
+      <li>Purchase order generator: analyses low-stock medicines and suggests reorder quantities.</li>
+      <li>Stock valuation report: per medicine, FIFO cost basis, MRP value, profit margin.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ MEDICINES -->
+  <section id="medicines">
+    <h2>Medicines &amp; Batch Management</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Medicine master: name, generic name, manufacturer, composition, schedule (NONE / H1 / X), HSN code, GST rate, category (tablet/liquid/injection/etc.), unit, pack size, barcode.</li>
+      <li>5000+ medicines pre-seeded from embedded JSON on first launch. Seeded medicines flagged <code>is_from_master_db = 1</code>.</li>
+      <li>Brand synonym table: maps brand names (e.g. "Dolo 650", "Crocin") to generic search terms. Used by POS search to find right medicine.</li>
+      <li>Batch management: batch number, MFG date, expiry (YYYY-MM), MRP, purchase rate, current qty. Batches soft-deleted when qty = 0.</li>
+      <li>Full-text search across name + generic + manufacturer with pagination (20 per page).</li>
+      <li>CSV import for bulk medicine upload.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ WHOLESALE -->
+  <section id="wholesale">
+    <h2>Wholesale B2B Operations</h2>
+    <div class="divider"></div>
+    <p class="section-intro">Full wholesale distribution management — parties, invoices, orders, collections, deliveries, and territory planning.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Party Master</h4>
+        <ul>
+          <li>Name, GSTIN, drug licence number</li>
+          <li>State + state code (for GST)</li>
+          <li>Category (A/B/C) for scheme targeting</li>
+          <li>Credit limit &amp; credit days</li>
+          <li>Outstanding balance (auto-calculated)</li>
+          <li>Salesman &amp; beat assignment</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Wholesale Invoices</h4>
+        <ul>
+          <li>FIFO batch selection per line</li>
+          <li>Qty + free qty + trade discount</li>
+          <li>GST: intra/inter-state auto-split</li>
+          <li>Outstanding balance auto-updated</li>
+          <li>PDF generation (B2B invoice)</li>
+          <li>Payment status tracking</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Sales Orders</h4>
+        <ul>
+          <li>Standing orders per party</li>
+          <li>Status: confirmed → invoiced</li>
+          <li>Invoiced qty tracking vs ordered qty</li>
+          <li>One-click convert to invoice</li>
+          <li>Expected delivery date</li>
+          <li>Salesman assignment</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Collections</h4>
+        <ul>
+          <li>Cash / cheque / UPI receipts</li>
+          <li>Allocate to specific invoices</li>
+          <li>Auto-numbered receipt</li>
+          <li>Outstanding balance reduced</li>
+          <li>Collection by salesman report</li>
+          <li>Aging analysis (30/60/90/90+)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Deliveries (Chalan)</h4>
+        <ul>
+          <li>Dispatch challan per invoice</li>
+          <li>Mode: own vehicle / courier</li>
+          <li>Vehicle, driver, LR details</li>
+          <li>Partial dispatch support</li>
+          <li>Status: dispatched → delivered/returned</li>
+          <li>Auto-numbered challan</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Schemes &amp; Beat</h4>
+        <ul>
+          <li>Promotional schemes: free qty or % discount</li>
+          <li>Scope: single item / manufacturer / category / all</li>
+          <li>Trigger on minimum quantity</li>
+          <li>Party category targeting (A/B/C)</li>
+          <li>Beat (territory) master with day-of-week</li>
+          <li>Salesman performance tracking</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ REPORTS -->
+  <section id="reports">
+    <h2>Reports &amp; Analytics</h2>
+    <div class="divider"></div>
+
+    <table>
+      <thead><tr><th>Category</th><th>Reports</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Sales</strong></td>
+          <td>Daily Sales, Monthly Sales, Profit Report, Medicine Sales, Sales Register</td>
+        </tr>
+        <tr>
+          <td><strong>Purchases</strong></td>
+          <td>Purchase Report (supplier-wise), Supplier Outstanding</td>
+        </tr>
+        <tr>
+          <td><strong>Inventory</strong></td>
+          <td>Expiry Report, Stock Valuation (FIFO), Low Stock Report</td>
+        </tr>
+        <tr>
+          <td><strong>GST Compliance</strong></td>
+          <td>GSTR-1 (HSN-wise), GSTR-3B (summary), Schedule H1 Log, Schedule X Log</td>
+        </tr>
+        <tr>
+          <td><strong>Wholesale</strong></td>
+          <td>Party Sales, Party Outstanding Aging, Collection Report, Wholesale GSTR-1, Salesman Performance, Party Statement (ledger)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:12px;font-size:13px;color:#475569;">
+      All reports support date-range filtering, CSV export, and PDF export. GSTR-1 and GSTR-3B
+      are formatted to match the government portal's expected structure.
+    </p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ DASHBOARD -->
+  <section id="dashboard">
+    <h2>Dashboard &amp; Analytics</h2>
+    <div class="divider"></div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>Retail Dashboard</h4>
+        <ul>
+          <li>Today's bills, revenue, payment mode split</li>
+          <li>Day-over-day comparison delta badges</li>
+          <li>7-day weekly sales sparkline</li>
+          <li>Monthly sales chart (30/60/90/120 day)</li>
+          <li>Top medicines by revenue</li>
+          <li>Month-to-date profit (revenue, cost, margin %)</li>
+          <li>Customer credit exposure</li>
+          <li>Low-stock &amp; expiry alert cards</li>
+          <li>Recent 5 bills</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Wholesale Dashboard</h4>
+        <ul>
+          <li>Collections vs Invoicing chart</li>
+          <li>Party outstanding aging pie chart</li>
+          <li>Collections trend (bar/line)</li>
+          <li>Salesman performance leaderboard</li>
+          <li>Top/bottom parties by sales</li>
+          <li>Overdue outstanding alerts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Preferences</h4>
+        <ul>
+          <li>Chart period: 30 / 60 / 90 / 120 days</li>
+          <li>Top items count: 5 / 10 / 20</li>
+          <li>Comparison period: yesterday / last week / last month</li>
+          <li>Show/hide individual chart widgets</li>
+          <li>Preferences persisted to localStorage</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ OCR DEEP DIVE -->
+  <section id="ocr">
+    <h2>AI / OCR Engine — Deep Dive</h2>
+    <div class="divider"></div>
+
+    <h3>Key Source Files</h3>
+    <table>
+      <thead><tr><th>File</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>src/hooks/useGeminiOcr.js</code></td><td>Core Gemini integration: toJpeg(), readAsBase64(), callGemini(), recognize(), verifyItems()</td></tr>
+        <tr><td><code>src/hooks/useOcr.js</code></td><td>Tesseract.js orchestration (fallback engine)</td></tr>
+        <tr><td><code>src/hooks/useOcrWithFallback.js</code></td><td>Router: uses Gemini if key configured, Tesseract otherwise</td></tr>
+        <tr><td><code>src/pages/PurchaseOcrScanPage.jsx</code></td><td>Camera / file picker UI, progress display, error handling, result editor</td></tr>
+        <tr><td><code>src/utils/invoice-parser.js</code></td><td>Post-processing: cleans/normalises extracted fields</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Image Pipeline</h3>
+    <pre><code>Camera / File Picker
+       ↓
+toJpeg(file)             <span class="highlight-green">// createImageBitmap → canvas → blob (JPEG 0.92)</span>
+                         <span class="highlight-yellow">// Fixes HEIC (iOS default) + EXIF rotation</span>
+       ↓
+readAsBase64(blob)       <span class="highlight-green">// FileReader → base64 string</span>
+       ↓
+callGemini(prompt, b64)  <span class="highlight-green">// POST to Gemini API with inline_data</span>
+       ↓
+JSON.parse(response)     <span class="highlight-green">// Strip markdown fences if present</span>
+       ↓
+verifyItems() (if total mismatch)  <span class="highlight-yellow">// Second Gemini pass</span>
+       ↓
+invoice-parser.js        <span class="highlight-green">// Normalise dates, rates, GST slabs</span>
+       ↓
+PurchaseFormPage         <span class="highlight-green">// Pre-filled editable form</span></code></pre>
+
+    <h3>API Key Lifecycle</h3>
+    <pre><code>Admin Dashboard                 App Device
+     │                               │
+     │  Sets key in ai_key_pool      │
+     │  (Supabase table)             │
+     │                               │
+     │                               │ First launch after onboarding
+     │                               │ → deviceRegistrationService.register()
+     │                               │   POST /register-device
+     │                               │         ↓
+     │                         Supabase Edge Function
+     │                         reads ai_key_pool for this pharmacy
+     │                               │
+     │                         returns { token, apiKey }
+     │                               │
+     │                         saveGeminiApiKey(apiKey)
+     │                         → SQLite settings table
+     │                         → memory cache (_cachedKey)
+     │                               │
+     │                         initGeminiApiKey() on next boot
+     │                         → restores from SQLite into memory</code></pre>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SYNC -->
+  <section id="sync">
+    <h2>Sync Engine</h2>
+    <div class="divider"></div>
+    <p class="section-intro">All local writes are captured in a <code>sync_queue</code> table. A background timer pushes batches to the remote API.</p>
+
+    <ul class="feature-list">
+      <li>Every create/update/delete on any business table adds a row to <code>sync_queue</code> with <code>status = 'pending'</code>.</li>
+      <li>Auto-sync timer fires every 15 minutes (configurable via <code>VITE_SYNC_INTERVAL_MS</code>).</li>
+      <li>Batch size: up to 20 items per cycle.</li>
+      <li>Priority order: sales → purchases → medicines → stock → wholesale → sync logs.</li>
+      <li>Exponential backoff on failure: 500ms → 1s → 2s → 4s → 8s (capped at 10s), max 5 retries.</li>
+      <li>Items exceeding retry limit marked <code>status = 'failed'</code>. User can manually retry from Settings → Sync.</li>
+      <li>Sync counts visible in header icon (pending count badge).</li>
+      <li>API authentication: <code>Authorization: Bearer {VITE_API_SECRET}</code> on all sync requests.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ DEVICE LICENSING -->
+  <section id="devices">
+    <h2>Device Licensing</h2>
+    <div class="divider"></div>
+    <p class="section-intro">
+      Each pharmacy is allowed a maximum number of active devices (default: 2). Device registration
+      is enforced at app startup via the Supabase backend. The admin dashboard controls limits and
+      can revoke devices.
+    </p>
+
+    <h3>Registration Flow</h3>
+    <pre><code>App boot (after onboarding confirmed)
+    ↓
+deviceRegistrationService.register()
+    ↓
+Check localStorage for existing token
+    ├── Token exists → return immediately (already registered)
+    └── No token → POST /register-device to Supabase Edge Function
+            body: { phone, deviceFingerprint, deviceLabel }
+            ↓
+        Edge Function:
+        1. Look up pharmacy by phone
+        2. Count active device_tokens for pharmacy
+        3a. count &lt; max_devices → issue token, return { token, apiKey }
+        3b. count ≥ max_devices → return DEVICE_LIMIT_EXCEEDED + activeDevices[]
+            ↓
+        App:
+        ├── Success  → store token in localStorage, install apiKey silently
+        └── Blocked  → show DeviceLimitPage (block further app use)</code></pre>
+
+    <h3>Self-Service Device Swap</h3>
+    <ul class="feature-list">
+      <li>User on blocked device sees list of currently registered devices with last-active dates.</li>
+      <li>Taps "Replace a device" → picks which existing device to revoke.</li>
+      <li>App calls <code>POST /swap-device</code> with the chosen device ID.</li>
+      <li>Edge function atomically revokes old device + registers new one.</li>
+      <li>New token stored, AI key reinstalled → <code>window.location.reload()</code> to restart bootstrap.</li>
+    </ul>
+
+    <h3>Device Fingerprint</h3>
+    <p style="margin-top:8px;font-size:13px;color:#475569;">
+      Built from <code>@capacitor/device</code>:
+      <code>platform | model | Device.getId().identifier</code>.
+      On web fallback: <code>web | browser | userAgent[0..60]</code>.
+    </p>
+
+    <h3>Supabase Tables</h3>
+    <table>
+      <thead><tr><th>Table</th><th>Key Columns</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>pharmacies</code></td><td>phone, max_devices, is_active</td><td>One row per pharmacy; max_devices configurable by admin</td></tr>
+        <tr><td><code>device_tokens</code></td><td>pharmacy_id, token, device_fingerprint, device_label, last_active, is_active</td><td>One row per registered device</td></tr>
+        <tr><td><code>ai_key_pool</code></td><td>pharmacy_id, api_key, scan_count, last_used</td><td>AI key set by admin; pushed to device on registration</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ PRINTING -->
+  <section id="printing">
+    <h2>Thermal Printing</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Bluetooth thermal printer support via ESC/POS byte commands.</li>
+      <li>Paper width options: 80mm and 58mm — formatting adapts column widths accordingly.</li>
+      <li>Printer MAC address / IP stored in settings, reconnects automatically.</li>
+      <li>On iOS: uses <code>@capacitor/share</code> Web Share API to share a pre-formatted receipt text string (works with AirPrint-compatible apps or AirDrop to Mac).</li>
+      <li>Browser fallback: opens receipt in a print-optimised browser window.</li>
+      <li>Test print button in Settings validates connectivity before live use.</li>
+      <li>Receipt contents: pharmacy header, invoice number, date, items table, GST breakdown, payment mode, round-off, grand total, footer note.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ B2B -->
+  <section id="b2b">
+    <h2>B2B Pharmacy Connections</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Two pharmacies can establish a peer connection using a shared connection code.</li>
+      <li>Roles: one becomes "customer", the other "supplier" for that connection.</li>
+      <li>Supplier pharmacy sends invoices directly to connected customer pharmacy via API.</li>
+      <li>Customer pharmacy receives incoming invoices in an "Incoming" queue.</li>
+      <li>Review & approve workflow: customer reviews items, approves to auto-create a GRN (Goods Receipt Note) and update local stock.</li>
+      <li>Connection management: pending / active / revoked states.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SETTINGS -->
+  <section id="settings">
+    <h2>Settings</h2>
+    <div class="divider"></div>
+    <div class="card-grid">
+      <div class="card">
+        <h4>Pharmacy Info</h4>
+        <ul>
+          <li>Name, registration, GSTIN, PAN</li>
+          <li>Address, city, state, pincode</li>
+          <li>Phone, email, licence number</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>User Management (Owner)</h4>
+        <ul>
+          <li>Create staff with role assignment</li>
+          <li>Set password, phone, email</li>
+          <li>Activate / deactivate accounts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Invoice Settings</h4>
+        <ul>
+          <li>Prefix (INV, BILL, etc.)</li>
+          <li>Starting number</li>
+          <li>Default payment mode</li>
+          <li>Footer note</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Data &amp; Backup</h4>
+        <ul>
+          <li>JSON backup download</li>
+          <li>Restore from backup file</li>
+          <li>Sync queue status &amp; manual trigger</li>
+          <li>Failed sync items retry</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Language</h4>
+        <ul>
+          <li>English / Hindi toggle</li>
+          <li>Persisted to localStorage</li>
+          <li>Full UI translation</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>AI Scanner Key</h4>
+        <ul>
+          <li>Internal configuration only</li>
+          <li>Typically auto-installed from admin pool</li>
+          <li>Manual entry available for self-managed setups</li>
+          <li>Stored in SQLite, not exposed in UI</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ I18N -->
+  <section id="i18n">
+    <h2>Internationalisation</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Languages: English (default) and Hindi.</li>
+      <li>Library: <code>i18next</code> + <code>react-i18next</code>.</li>
+      <li>All UI labels, form fields, buttons, error messages, toast messages, and report headings are translated.</li>
+      <li>Language preference persisted to localStorage. Applied on next app open without re-login.</li>
+      <li>Translation files: <code>src/i18n/en.json</code>, <code>src/i18n/hi.json</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ ADMIN DASHBOARD -->
+  <section id="admin">
+    <h2>Admin Dashboard</h2>
+    <div class="divider"></div>
+    <p class="section-intro">
+      A separate standalone web application (Vite + React) deployed independently.
+      Not visible to pharmacy end users. Used by the operator to manage all pharmacies, devices, and AI keys.
+    </p>
+
+    <div class="callout green">
+      Location: <code>/admin/</code> directory — separate Vite project, separate deployment.
+      Built with the same React stack for consistency.
+    </div>
+
+    <h3>Features</h3>
+    <ul class="feature-list">
+      <li><strong>Login:</strong> Supabase email + password auth. Only authorised admin accounts can access.</li>
+      <li><strong>Pharmacies list:</strong> All pharmacies with active device count (n/max), total scan count, status (active/inactive). Searchable by name or phone.</li>
+      <li><strong>Pharmacy detail:</strong> Full device list with labels and last-active dates. Revoke individual devices. Update device limit (1–10). Set or update the AI key for this pharmacy.</li>
+      <li><strong>AI key management:</strong> Admin enters key in masked input; saved to <code>ai_key_pool</code> table. App fetches it silently on next device registration — user never sees or enters any key.</li>
+      <li><strong>Scan counter:</strong> Per-pharmacy scan count and last-used timestamp, incremented each time the AI scanner is used.</li>
+      <li><strong>Device revocation:</strong> Instantly revokes a device token — device is blocked on next app open and must re-register or do a self-service swap.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ BACKEND -->
+  <section id="backend">
+    <h2>Backend &amp; Supabase</h2>
+    <div class="divider"></div>
+
+    <h3>Supabase Edge Functions</h3>
+    <table>
+      <thead><tr><th>Function</th><th>Endpoint</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>register-device</code></td>
+          <td>POST <code>/register-device</code></td>
+          <td>Device registration. Checks limit. Returns token + AI key.</td>
+        </tr>
+        <tr>
+          <td><code>swap-device</code></td>
+          <td>POST <code>/swap-device</code></td>
+          <td>Self-service device replacement. Revokes old, registers new atomically.</td>
+        </tr>
+        <tr>
+          <td><code>scan-ping</code></td>
+          <td>POST <code>/scan-ping</code></td>
+          <td>Increments <code>scan_count</code> + updates <code>last_used</code> + device <code>last_active</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Custom Sync API (Node.js)</h3>
+    <ul class="feature-list">
+      <li>Separate Node.js server at <code>VITE_API_URL</code>.</li>
+      <li>Endpoint: <code>POST /api/sync/{tableName}</code> — receives batch of rows, upserts to server DB.</li>
+      <li>Auth: <code>Authorization: Bearer {VITE_API_SECRET}</code>.</li>
+      <li>Returns server-assigned timestamps for conflict resolution.</li>
+    </ul>
+
+    <h3>Environment Variables</h3>
+    <table>
+      <thead><tr><th>Variable</th><th>Used in</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>VITE_API_URL</code></td><td>medsync-app</td><td>Sync API base URL (Node.js server)</td></tr>
+        <tr><td><code>VITE_API_SECRET</code></td><td>medsync-app</td><td>Bearer token for sync API auth</td></tr>
+        <tr><td><code>VITE_BACKEND_URL</code></td><td>medsync-app</td><td>Supabase Edge Functions base URL</td></tr>
+        <tr><td><code>VITE_SYNC_INTERVAL_MS</code></td><td>medsync-app</td><td>Auto-sync interval (default 900000 = 15min)</td></tr>
+        <tr><td><code>VITE_APP_VERSION</code></td><td>medsync-app</td><td>Shown in Settings → About</td></tr>
+        <tr><td><code>VITE_SUPABASE_URL</code></td><td>admin</td><td>Supabase project URL</td></tr>
+        <tr><td><code>VITE_SUPABASE_ANON_KEY</code></td><td>admin</td><td>Supabase anon key for admin dashboard auth</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ SECURITY -->
+  <section id="security">
+    <h2>Security</h2>
+    <div class="divider"></div>
+    <ul class="feature-list">
+      <li>Passwords hashed with PBKDF2 (Web Crypto API) with unique random salt per user. Never stored in plaintext.</li>
+      <li>PIN hashed with separate salt, stored in <code>settings</code> table (not the users table).</li>
+      <li>Account lockout (5 wrong passwords → 15-min lockout) persisted across app restarts.</li>
+      <li>AI key stored in SQLite <code>settings</code> table under a non-obvious key name. Never logged or displayed in full.</li>
+      <li>Device tokens are 32-byte random hex strings generated server-side (Deno <code>crypto.getRandomValues</code>).</li>
+      <li>All Supabase tables have Row Level Security enabled. Edge functions use service-role key (bypasses RLS).</li>
+      <li>Sync API uses a shared secret — not per-user tokens. Intended for private VPS deployment.</li>
+      <li>XSS protection via <code>sanitize.js</code> utility on all user-supplied HTML content.</li>
+      <li>Schedule H1/X drug sales require prescriber credentials — enforced at bill finalisation, not just UI.</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════ DEPLOYMENT -->
+  <section id="deployment">
+    <h2>Build &amp; Deployment</h2>
+    <div class="divider"></div>
+
+    <h3>medsync-app</h3>
+    <table>
+      <thead><tr><th>Command</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm run dev</code></td><td>Vite dev server (localhost:5173)</td></tr>
+        <tr><td><code>npm run build</code></td><td>Production build → <code>/dist</code></td></tr>
+        <tr><td><code>npx cap sync ios</code></td><td>Copy dist to Xcode project, sync plugins</td></tr>
+        <tr><td><code>npx cap open ios</code></td><td>Open Xcode for final build &amp; device deploy</td></tr>
+        <tr><td><code>npm run test</code></td><td>Run Playwright E2E tests (10+ tests)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>admin dashboard</h3>
+    <table>
+      <thead><tr><th>Command</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm run dev</code></td><td>Vite dev server (localhost:5174)</td></tr>
+        <tr><td><code>npm run build</code></td><td>Static build → <code>/dist</code> (deploy to Vercel / Netlify / Supabase Storage)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Supabase Edge Functions</h3>
+    <pre><code>supabase functions deploy register-device
+supabase functions deploy swap-device
+supabase functions deploy scan-ping</code></pre>
+
+    <h3>Code Splitting</h3>
+    <p style="font-size:13px;color:#475569;margin-top:8px;">
+      All pages use <code>React.lazy()</code> + <code>Suspense</code>. Vite produces per-page chunks
+      (e.g. <code>PosPage-xxx.js</code>, <code>ReportPage-xxx.js</code>). The main bundle is ~490KB
+      gzipped to ~127KB.
+    </p>
+  </section>
+
+  <div style="margin-top:64px;padding-top:24px;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:12px;">
+    MedSync Pro — Internal Technical Documentation. Confidential. Do not distribute to end users.
+  </div>
+
+</div>
+</body>
+</html>

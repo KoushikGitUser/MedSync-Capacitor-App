@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSync Pro — User Guide</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --sidebar-w: 260px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar { width: var(--sidebar-w); background: #1e293b; color: #e2e8f0; position: fixed; top: 0; left: 0; height: 100vh; overflow-y: auto; z-index: 100; }
+    .content { margin-left: var(--sidebar-w); flex: 1; padding: 0 0 80px; }
+
+    /* Sidebar */
+    .sidebar-logo { padding: 20px 16px 12px; border-bottom: 1px solid #334155; }
+    .sidebar-logo h1 { font-size: 17px; font-weight: 700; color: #f8fafc; }
+    .sidebar-logo p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .sidebar-section { padding: 12px 8px 4px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+    .sidebar a { display: block; padding: 7px 12px; font-size: 13px; color: #cbd5e1; text-decoration: none; border-radius: 6px; margin: 1px 4px; transition: background .15s; }
+    .sidebar a:hover, .sidebar a.active { background: #334155; color: #f8fafc; }
+    .sidebar a .icon { margin-right: 8px; opacity: .7; }
+
+    /* Header */
+    .page-header { background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); color: white; padding: 48px 48px 36px; }
+    .page-header h1 { font-size: 32px; font-weight: 800; }
+    .page-header p { font-size: 15px; opacity: .85; margin-top: 8px; max-width: 600px; }
+    .badge-row { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
+    .badge { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 100px; padding: 3px 10px; font-size: 11px; font-weight: 600; }
+
+    /* Content sections */
+    .section { padding: 40px 48px 0; max-width: 900px; }
+    .section + .section { padding-top: 48px; }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--text); padding-bottom: 12px; border-bottom: 2px solid var(--border); margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .section-title .emoji { font-size: 24px; }
+
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 13px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+
+    /* Feature cards */
+    .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .feature-card .f-icon { font-size: 28px; margin-bottom: 8px; }
+    .feature-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .feature-card p { font-size: 12px; color: var(--muted); }
+
+    /* Steps */
+    .steps { display: flex; flex-direction: column; gap: 12px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { background: var(--primary); color: white; border-radius: 50%; width: 26px; height: 26px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .step-body h4 { font-size: 13px; font-weight: 600; }
+    .step-body p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 16px; }
+    th { background: #f1f5f9; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+    tr:hover td { background: #f8fafc; }
+    .tick { color: var(--success); font-weight: 700; }
+    .cross { color: #cbd5e1; }
+
+    /* Tips */
+    .tip { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+    .tip.warn { background: #fffbeb; border-color: #fde68a; }
+    .tip.success { background: #f0fdf4; border-color: #bbf7d0; }
+    .tip .tip-title { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .tip.warn .tip-title { color: var(--warning); }
+    .tip.success .tip-title { color: var(--success); }
+    .tip p { font-size: 12px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .faq-q { font-size: 14px; font-weight: 600; padding: 14px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .faq-q::after { content: '+'; font-size: 18px; color: var(--muted); }
+    details[open] .faq-q::after { content: '−'; }
+    .faq-a { padding: 0 16px 14px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* Role tags */
+    .role { display: inline-block; border-radius: 100px; padding: 2px 8px; font-size: 11px; font-weight: 600; margin: 1px; }
+    .role-owner { background: #fef3c7; color: #92400e; }
+    .role-manager { background: #ede9fe; color: #5b21b6; }
+    .role-pharmacist { background: #d1fae5; color: #065f46; }
+    .role-cashier { background: #e0f2fe; color: #0c4a6e; }
+
+    /* Module colors */
+    .mod-pos { border-left: 4px solid #f59e0b; }
+    .mod-purchase { border-left: 4px solid #8b5cf6; }
+    .mod-inventory { border-left: 4px solid #06b6d4; }
+    .mod-wholesale { border-left: 4px solid #10b981; }
+    .mod-reports { border-left: 4px solid #f43f5e; }
+    .mod-settings { border-left: 4px solid #6b7280; }
+
+    /* Code */
+    code { background: #f1f5f9; border-radius: 4px; padding: 1px 6px; font-family: monospace; font-size: 12px; color: #e11d48; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .content { margin-left: 0; }
+      .page-header, .section { padding-left: 20px; padding-right: 20px; }
+    }
+
+    /* Print */
+    @media print {
+      .sidebar { display: none; }
+      .content { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ───────── SIDEBAR ───────── -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>💊 MedSync Pro</h1>
+    <p>User Guide & Documentation</p>
+  </div>
+
+  <div class="sidebar-section">Getting Started</div>
+  <a href="#overview"><span class="icon">🗺️</span>Overview</a>
+  <a href="#onboarding"><span class="icon">🚀</span>Setup & Onboarding</a>
+  <a href="#roles"><span class="icon">👥</span>Roles & Permissions</a>
+
+  <div class="sidebar-section">Core Modules</div>
+  <a href="#pos"><span class="icon">🧾</span>Point of Sale (POS)</a>
+  <a href="#purchases"><span class="icon">📦</span>Purchases</a>
+  <a href="#suppliers"><span class="icon">🏭</span>Suppliers</a>
+  <a href="#inventory"><span class="icon">📊</span>Inventory</a>
+  <a href="#medicines"><span class="icon">💊</span>Medicines</a>
+
+  <div class="sidebar-section">Advanced</div>
+  <a href="#wholesale"><span class="icon">🚛</span>Wholesale</a>
+  <a href="#reports"><span class="icon">📈</span>Reports</a>
+
+  <div class="sidebar-section">Admin</div>
+  <a href="#settings"><span class="icon">⚙️</span>Settings</a>
+  <a href="#subscription"><span class="icon">🔑</span>Subscription</a>
+  <a href="#users"><span class="icon">👤</span>User Management</a>
+
+  <div class="sidebar-section">Help</div>
+  <a href="#faq"><span class="icon">❓</span>FAQ</a>
+  <a href="#troubleshooting"><span class="icon">🔧</span>Troubleshooting</a>
+</nav>
+
+<!-- ───────── MAIN CONTENT ───────── -->
+<main class="content">
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <h1>MedSync Pro</h1>
+    <p>Complete pharmacy management system for Indian retail pharmacies, wholesalers, and distributors. Offline-first, AI-powered, GST-compliant.</p>
+    <div class="badge-row">
+      <span class="badge">📱 iOS App</span>
+      <span class="badge">🇮🇳 Indian GST Ready</span>
+      <span class="badge">🤖 AI Invoice Scanning</span>
+      <span class="badge">📴 Works Offline</span>
+      <span class="badge">🔒 Role-Based Access</span>
+      <span class="badge">🔑 Subscription Managed</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="section" id="overview">
+    <div class="section-title"><span class="emoji">🗺️</span> Overview</div>
+    <p style="color:var(--muted); margin-bottom:20px;">MedSync Pro is a complete pharmacy management app covering retail POS billing, purchase management, inventory tracking, wholesale operations, and GST reporting — all in one place, designed specifically for Indian pharmacy operations.</p>
+    <div class="card-grid">
+      <div class="feature-card mod-pos">
+        <div class="f-icon">🧾</div>
+        <h4>Retail POS</h4>
+        <p>Quick billing, prescription scanning, sales returns, customer credit management.</p>
+      </div>
+      <div class="feature-card mod-purchase">
+        <div class="f-icon">📦</div>
+        <h4>Purchase Management</h4>
+        <p>Receive stock from distributors with manual entry, AI scanning, or CSV import.</p>
+      </div>
+      <div class="feature-card mod-inventory">
+        <div class="f-icon">📊</div>
+        <h4>Inventory</h4>
+        <p>Track stock by batch, monitor expiry, low stock alerts, and adjustment logs.</p>
+      </div>
+      <div class="feature-card mod-wholesale">
+        <div class="f-icon">🚛</div>
+        <h4>Wholesale</h4>
+        <p>Issue invoices to retailers, track receivables, manage salesmen and deliveries.</p>
+      </div>
+      <div class="feature-card mod-reports">
+        <div class="f-icon">📈</div>
+        <h4>Reports</h4>
+        <p>GST returns (GSTR-1, 3B), Schedule H/X registers, profit, stock valuation.</p>
+      </div>
+      <div class="feature-card mod-settings">
+        <div class="f-icon">🤖</div>
+        <h4>AI OCR</h4>
+        <p>Scan supplier invoices with AI — auto-fills item name, qty, rate, and GST. No setup required.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="section" id="onboarding">
+    <div class="section-title"><span class="emoji">🚀</span> Setup & Onboarding</div>
+    <p style="color:var(--muted); margin-bottom:20px;">First-time setup takes about 5 minutes. You will be guided through 4 steps.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Pharmacy Details</h4>
+          <p>Enter your pharmacy name, owner name, drug license number, GSTIN, address, and state. Select your business type: <strong>Retailer</strong>, <strong>Wholesaler</strong>, or <strong>Both</strong>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Device Setup</h4>
+          <p>Review device information. A unique device ID is generated for this installation.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Printer Setup</h4>
+          <p>Connect a Bluetooth thermal printer for receipt printing. Can be skipped and configured later in Settings.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Medicine Database</h4>
+          <p>Optionally load 50 sample Indian pharmacy medicines for testing. You can add your own medicines at any time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip" style="margin-top:20px;">
+      <div class="tip-title">💡 Tip</div>
+      <p>GSTIN is optional at setup — you can add it later in <strong>Settings → Pharmacy Info</strong>. However, it is required for GST reports and wholesale invoices.</p>
+    </div>
+  </div>
+
+  <!-- ROLES -->
+  <div class="section" id="roles">
+    <div class="section-title"><span class="emoji">👥</span> Roles & Permissions</div>
+    <p style="color:var(--muted); margin-bottom:20px;">MedSync Pro has four user roles in a hierarchy: <span class="role role-owner">Owner</span> <span class="role role-manager">Manager</span> <span class="role role-pharmacist">Pharmacist</span> <span class="role role-cashier">Cashier</span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Owner</th>
+          <th>Manager</th>
+          <th>Pharmacist</th>
+          <th>Cashier</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Create Bill / POS</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td></tr>
+        <tr><td>Apply Discount</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Void Bill</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>View Purchases</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td></tr>
+        <tr><td>Create / Edit Purchase</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Add / Edit Medicine</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td></tr>
+        <tr><td>Delete Medicine</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Stock Adjustment</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>View Reports</td><td class="tick">✓</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td></tr>
+        <tr><td>Export Reports</td><td class="tick">✓</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Settings & Pharmacy Info</td><td class="tick">✓</td><td class="tick">✓*</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Manage Users</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
+        <tr><td>Backup / Sync</td><td class="tick">✓</td><td class="cross">—</td><td class="cross">—</td><td class="cross">—</td></tr>
+      </tbody>
+    </table>
+    <p style="color:var(--muted); font-size:12px; margin-top:-8px;">*Manager can view settings but cannot edit pharmacy info or manage users.</p>
+  </div>
+
+  <!-- POS -->
+  <div class="section" id="pos">
+    <div class="section-title"><span class="emoji">🧾</span> Point of Sale (POS)</div>
+    <p style="color:var(--muted); margin-bottom:20px;">The POS screen is the primary billing interface for retail pharmacy counter operations.</p>
+
+    <div class="card mod-pos">
+      <h3>Creating a Bill</h3>
+      <div class="steps" style="margin-top:12px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Search Medicine</h4><p>Type medicine name in the search box. Results show batch, expiry, MRP, and stock quantity.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Add to Bill</h4><p>Tap a medicine to add it. Adjust quantity using + / − buttons. Expired or out-of-stock items are clearly marked.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Select Payment Mode</h4><p>Cash, UPI, Card, or Credit. For credit sales, select or add a customer.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Apply Discount (optional)</h4><p>Managers and Owners can apply a bill-level discount.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body"><h4>Save & Print</h4><p>Tap SAVE & PRINT to save the bill and send to connected thermal printer.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mod-pos">
+      <h3>Prescription Scanning (OCR)</h3>
+      <p style="margin-bottom:12px;">Use AI to scan a doctor's prescription and auto-add medicines to the bill.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Tap "Scan Prescription"</h4><p>Located at the top of the POS screen.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Photograph the Prescription</h4><p>Take a clear photo of the doctor's prescription.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Review & Add</h4><p>Review matched medicines, remove any errors, then tap "Add to Bill".</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mod-pos">
+      <h3>Sales Returns</h3>
+      <p>Open a saved bill from Bill History → tap "Sales Return" → select items and quantity to return → confirm. Stock is automatically added back.</p>
+    </div>
+
+    <div class="card mod-pos">
+      <h3>Schedule Drug Compliance</h3>
+      <p>When a Schedule H / H1 / X drug is added, the app prompts for patient name, address, prescriber name, prescriber address, and registration number as required by Indian regulations.</p>
+    </div>
+  </div>
+
+  <!-- PURCHASES -->
+  <div class="section" id="purchases">
+    <div class="section-title"><span class="emoji">📦</span> Purchases</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Record all stock received from distributors. Three ways to enter purchases: manual, AI scan, or CSV import.</p>
+
+    <div class="card mod-purchase">
+      <h3>Manual Purchase Entry</h3>
+      <div class="steps" style="margin-top:12px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Select Supplier</h4><p>Pick from your supplier list. If new, tap "Add Supplier" directly from this screen.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Enter Invoice Details</h4><p>Invoice number and date. An auto-generated GRN number is provided if you don't have one.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Add Line Items</h4><p>Search medicine → enter batch no., expiry, qty, rate, MRP, GST%. Rate is per-strip; the system converts to per-piece automatically.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Bill Discount (optional)</h4><p>Add a bill-level discount as a percentage or flat amount.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body"><h4>Payment</h4><p>Enter payment amount (can be partial). Status is automatically set: Paid / Partial / Unpaid.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mod-purchase">
+      <h3>AI Invoice Scanning</h3>
+      <p style="margin-bottom:12px;">Point your camera at a distributor's invoice — AI extracts supplier name, invoice number, date, and all line items (medicine, batch, expiry, qty, rate, MRP, GST %). No configuration needed — the AI service is included with your subscription.</p>
+      <div class="tip warn">
+        <div class="tip-title">⚠️ After Scanning</div>
+        <p>Always review scanned items before submitting. Check quantities, rates, and GST%. The AI is highly accurate but complex invoices may need minor corrections.</p>
+      </div>
+    </div>
+
+    <div class="card mod-purchase">
+      <h3>Opening Stock Entry</h3>
+      <p style="margin-bottom:8px;">For medicines already in stock when you start using MedSync Pro:</p>
+      <ol style="padding-left:18px; color:var(--muted); font-size:13px; line-height:2;">
+        <li>Go to <strong>Suppliers</strong> → Edit a supplier</li>
+        <li>Tap <strong>"Add Stock"</strong> in the Opening Stock section</li>
+        <li>Enter medicines as a regular purchase — the invoice is pre-labelled <code>OS-YYYYMMDD</code></li>
+        <li>This stock is added to inventory but does NOT increase the supplier's outstanding balance</li>
+      </ol>
+    </div>
+
+    <div class="card mod-purchase">
+      <h3>Return to Distributor (Debit Note)</h3>
+      <p>Open a purchase record → tap "Return to Distributor" → select items and quantity to return → choose a reason → confirm. A debit note is created and stock is reduced.</p>
+    </div>
+
+    <div class="card mod-purchase">
+      <h3>Purchase Orders (PO)</h3>
+      <p>Generate a purchase order from the low-stock report or manually. POs track what has been ordered vs received. When stock arrives, link the purchase entry to the open PO.</p>
+    </div>
+
+    <div class="card mod-purchase">
+      <h3>CSV Import</h3>
+      <p>Import purchases from a spreadsheet. Map your CSV columns to MedSync fields, preview the data, then confirm import. Useful for migrating historical data.</p>
+    </div>
+  </div>
+
+  <!-- SUPPLIERS -->
+  <div class="section" id="suppliers">
+    <div class="section-title"><span class="emoji">🏭</span> Suppliers</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Manage all your distributors and suppliers. Track what you owe each one.</p>
+
+    <div class="card">
+      <h3>Supplier Fields</h3>
+      <table style="margin-top:12px; margin-bottom:0;">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Name</strong></td><td>Supplier / distributor company name (required)</td></tr>
+          <tr><td><strong>Contact Person</strong></td><td>Sales rep name</td></tr>
+          <tr><td><strong>Phone</strong></td><td>10-digit mobile number</td></tr>
+          <tr><td><strong>GSTIN</strong></td><td>15-character GST number — validated automatically</td></tr>
+          <tr><td><strong>Drug License No.</strong></td><td>Supplier's drug license</td></tr>
+          <tr><td><strong>Opening Balance</strong></td><td>Amount owed to this supplier before you started using MedSync Pro</td></tr>
+          <tr><td><strong>State</strong></td><td>Used to determine CGST/SGST vs IGST on purchases</td></tr>
+          <tr><td><strong>OCR Template</strong></td><td>Custom column-name aliases for this supplier's invoice format</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Opening Balance</h3>
+      <p>If you owed money to a supplier before setting up MedSync Pro, enter the amount in <strong>Opening Balance</strong>. This initialises the outstanding balance correctly so your payable reports are accurate from day one.</p>
+    </div>
+
+    <div class="card">
+      <h3>OCR Invoice Template</h3>
+      <p>Some distributors use non-standard column headers (e.g., "Particular" instead of "Product Name"). Add alternate keywords here so the AI scanner recognises them correctly for this specific supplier.</p>
+    </div>
+  </div>
+
+  <!-- INVENTORY -->
+  <div class="section" id="inventory">
+    <div class="section-title"><span class="emoji">📊</span> Inventory</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Real-time stock tracking by medicine and batch, with automated alerts.</p>
+
+    <div class="card-grid">
+      <div class="feature-card mod-inventory">
+        <div class="f-icon">📉</div>
+        <h4>Low Stock</h4>
+        <p>Medicines below the minimum stock level. Tap "Generate PO" to create a purchase order automatically.</p>
+      </div>
+      <div class="feature-card mod-inventory">
+        <div class="f-icon">⏰</div>
+        <h4>Expiring Soon</h4>
+        <p>Batches expiring within 90 days. Return to distributor or run promotions before expiry.</p>
+      </div>
+      <div class="feature-card mod-inventory">
+        <div class="f-icon">🚫</div>
+        <h4>Expired</h4>
+        <p>Batches past expiry date. Use Stock Adjustment to write them off.</p>
+      </div>
+      <div class="feature-card mod-inventory">
+        <div class="f-icon">💤</div>
+        <h4>Dead Stock</h4>
+        <p>Medicines with no sales movement. Helps identify slow-moving inventory.</p>
+      </div>
+    </div>
+
+    <div class="card mod-inventory" style="margin-top:16px;">
+      <h3>Stock Adjustment</h3>
+      <p style="margin-bottom:12px;">Correct physical stock count discrepancies. Select medicine → select batch → enter new count → choose reason.</p>
+      <p><strong>Reasons:</strong> Breakage · Theft · Sample · Expired · Count Correction · Other</p>
+      <p style="color:var(--muted); font-size:12px; margin-top:6px;">All adjustments are logged with timestamp, reason, and user for full audit trail.</p>
+    </div>
+  </div>
+
+  <!-- MEDICINES -->
+  <div class="section" id="medicines">
+    <div class="section-title"><span class="emoji">💊</span> Medicines</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Your medicine master database with batch-level tracking.</p>
+
+    <div class="card">
+      <h3>Medicine Details</h3>
+      <table style="margin-top:12px; margin-bottom:0;">
+        <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Medicine Name</strong></td><td>Brand name as on the pack</td></tr>
+          <tr><td><strong>Generic Name</strong></td><td>Salt / composition name</td></tr>
+          <tr><td><strong>HSN Code</strong></td><td>Used for GST calculation (Chapter 30 = pharma)</td></tr>
+          <tr><td><strong>GST %</strong></td><td>0 / 5 / 12 / 18 / 28%. Most pharma = 12%</td></tr>
+          <tr><td><strong>Schedule</strong></td><td>None / H / H1 / X — triggers compliance prompts at POS</td></tr>
+          <tr><td><strong>Pack Size</strong></td><td>Tablets per strip, e.g. 10, 15, 30. Used for rate conversion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Batches</h3>
+      <p>Each medicine can have multiple active batches. Each batch tracks: Batch No., Mfg Date, Expiry Date, MRP, Purchase Rate, Selling Rate, and current stock quantity. The FIFO batch (nearest expiry) is automatically selected at POS.</p>
+    </div>
+  </div>
+
+  <!-- WHOLESALE -->
+  <div class="section" id="wholesale">
+    <div class="section-title"><span class="emoji">🚛</span> Wholesale Module</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Available when entity type is <strong>Wholesaler</strong> or <strong>Both</strong>. Manage B2B sales to retail pharmacies.</p>
+
+    <div class="card mod-wholesale">
+      <h3>Parties</h3>
+      <p>Your wholesale customers (retail pharmacies, hospitals, etc.). Categorised as <strong>A</strong> (top), <strong>B</strong> (regular), or <strong>C</strong> (small/new). Set credit limits and credit days per party.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Wholesale Invoices</h3>
+      <p>Issue invoices to retail pharmacies. Enter selling rate, trade discount, free qty (scheme). E-way Bill number can be added for invoices above ₹50,000. Supports Cash, Credit, UPI, and Cheque payment modes.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Outstanding Dashboard</h3>
+      <p>See total receivable amount, parties that are overdue, and aging analysis broken into buckets: 0–30 days / 31–60 days / 61–90 days / 90+ days.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Payment Receipts</h3>
+      <p>Record payments received from parties. Allocate a single payment across multiple unpaid invoices.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Sales Orders</h3>
+      <p>Parties can place orders which you convert to invoices when ready to dispatch. Track partial fulfilment.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Deliveries</h3>
+      <p>Track dispatch status per invoice: Own Vehicle / Courier / Self Pickup. Enter vehicle number, LR number, or courier tracking ID. Mark as Delivered or Returned.</p>
+    </div>
+
+    <div class="card mod-wholesale">
+      <h3>Schemes</h3>
+      <p>Configure buy-X-get-Y or discount schemes for specific medicines or categories. Applied automatically when creating invoices.</p>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="section" id="reports">
+    <div class="section-title"><span class="emoji">📈</span> Reports</div>
+    <p style="color:var(--muted); margin-bottom:20px;">All reports support date range selection and PDF / CSV export.</p>
+
+    <table>
+      <thead><tr><th>Report</th><th>Category</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Daily Sales</strong></td><td>Sales</td><td>Day-wise summary with GST breakdown</td></tr>
+        <tr><td><strong>Monthly Sales</strong></td><td>Sales</td><td>Month-wise sales totals with GST</td></tr>
+        <tr><td><strong>Sales Register</strong></td><td>Sales</td><td>Bill-by-bill listing with payment details</td></tr>
+        <tr><td><strong>Medicine-wise Sales</strong></td><td>Sales</td><td>Qty sold and revenue per medicine</td></tr>
+        <tr><td><strong>Profit Report</strong></td><td>Sales</td><td>Revenue vs cost (purchase rate) analysis</td></tr>
+        <tr><td><strong>Purchase Report</strong></td><td>Purchase</td><td>All invoices received in a period</td></tr>
+        <tr><td><strong>Expiry Report</strong></td><td>Inventory</td><td>Medicines expiring within 90 days</td></tr>
+        <tr><td><strong>Low Stock Report</strong></td><td>Inventory</td><td>Medicines below minimum stock level</td></tr>
+        <tr><td><strong>Stock Valuation</strong></td><td>Inventory</td><td>Current stock value at cost price and MRP</td></tr>
+        <tr><td><strong>GST Summary (GSTR-1)</strong></td><td>GST</td><td>HSN-wise outward supplies for filing</td></tr>
+        <tr><td><strong>GST Summary (GSTR-3B)</strong></td><td>GST</td><td>Summary of outward and inward GST</td></tr>
+        <tr><td><strong>Schedule H1 Register</strong></td><td>Compliance</td><td>Sales register for Schedule H1 drugs</td></tr>
+        <tr><td><strong>Schedule X Register</strong></td><td>Compliance</td><td>Sales register for Schedule X drugs</td></tr>
+        <tr><td><strong>Supplier Outstanding</strong></td><td>Outstanding</td><td>Suppliers with pending payments</td></tr>
+        <tr><td><strong>Customer Outstanding</strong></td><td>Outstanding</td><td>Customers with credit dues</td></tr>
+        <tr><td><strong>Party Statement</strong></td><td>Wholesale</td><td>Full debit-credit ledger per party</td></tr>
+        <tr><td><strong>Aging Report</strong></td><td>Wholesale</td><td>Outstanding split into age buckets</td></tr>
+        <tr><td><strong>Collection Report</strong></td><td>Wholesale</td><td>Payments received from parties</td></tr>
+        <tr><td><strong>Wholesale GSTR-1</strong></td><td>Wholesale GST</td><td>B2B outward supply for GSTR-1 filing</td></tr>
+        <tr><td><strong>Salesman Performance</strong></td><td>Wholesale</td><td>Sales per salesman month-to-date</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="section" id="settings">
+    <div class="section-title"><span class="emoji">⚙️</span> Settings</div>
+
+    <table>
+      <thead><tr><th>Setting</th><th>Description</th><th>Who Can Access</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pharmacy Info</strong></td><td>Name, address, GSTIN, drug license, bank details, UPI, logo</td><td><span class="role role-owner">Owner</span></td></tr>
+        <tr><td><strong>Subscription</strong></td><td>View current plan status, expiry date, and days remaining (read-only)</td><td>All users</td></tr>
+        <tr><td><strong>Language</strong></td><td>Switch between English and हिन्दी</td><td>All users</td></tr>
+        <tr><td><strong>Printer</strong></td><td>Connect Bluetooth thermal printer for bill printing</td><td><span class="role role-owner">Owner</span> <span class="role role-manager">Manager</span></td></tr>
+        <tr><td><strong>Users</strong></td><td>Add/edit/deactivate staff accounts</td><td><span class="role role-owner">Owner</span></td></tr>
+        <tr><td><strong>Backup & Restore</strong></td><td>Export all data as JSON, restore from backup file</td><td><span class="role role-owner">Owner</span></td></tr>
+        <tr><td><strong>Sync</strong></td><td>Sync status and history (cloud sync coming soon)</td><td><span class="role role-owner">Owner</span> <span class="role role-manager">Manager</span></td></tr>
+        <tr><td><strong>Sample Data</strong></td><td>Load 50 test medicines for evaluation</td><td><span class="role role-owner">Owner</span></td></tr>
+        <tr><td><strong>Dashboard Preferences</strong></td><td>Show/hide charts, comparison period, chart period</td><td>All users</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SUBSCRIPTION -->
+  <div class="section" id="subscription">
+    <div class="section-title"><span class="emoji">🔑</span> Subscription</div>
+    <p style="color:var(--muted); margin-bottom:20px;">MedSync Pro requires an active subscription. Your subscription is managed by your administrator — there is nothing to configure inside the app.</p>
+
+    <div class="card mod-settings">
+      <h3>Viewing Your Subscription Status</h3>
+      <p style="margin-bottom:12px;">Go to <strong>Settings → Subscription</strong> to see your current plan details:</p>
+      <table style="margin-bottom:0;">
+        <thead><tr><th>Field</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Status</strong></td><td><em>Active</em> — subscription is valid. <em>Demo</em> — trial plan.</td></tr>
+          <tr><td><strong>Expires</strong></td><td>The date your current plan ends. Shows "No expiry" for indefinite demo plans.</td></tr>
+          <tr><td><strong>Days remaining</strong></td><td>Countdown in days. Turns amber below 14 days, red below 7 days.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card mod-settings">
+      <h3>Expiry Warning Banner</h3>
+      <p style="margin-bottom:10px;">When your subscription is 14 days or fewer from expiry, a warning banner appears at the top of every screen.</p>
+      <ul style="color:var(--muted); font-size:13px; padding-left:18px; line-height:2.2;">
+        <li><strong style="color:#d97706;">Amber banner (8–14 days):</strong> "Your subscription expires in X days. Contact your administrator to renew."</li>
+        <li><strong style="color:#dc2626;">Red banner (1–7 days):</strong> "Subscription expires in X days!" — urgent renewal needed.</li>
+      </ul>
+      <p style="color:var(--muted); font-size:13px; margin-top:10px;">You can dismiss the banner by tapping ✕. It will reappear the next day until the subscription is renewed.</p>
+    </div>
+
+    <div class="card mod-settings">
+      <h3>What Happens When Subscription Expires</h3>
+      <p>If your subscription expires before renewal, the app will show a <strong>Subscription Expired</strong> screen on next launch and block access until the administrator renews the plan. All your local data is preserved — nothing is deleted.</p>
+    </div>
+
+    <div class="tip warn">
+      <div class="tip-title">⚠️ Contact Your Administrator</div>
+      <p>Subscriptions are managed by the MedSync administrator — not inside the app. If you see an expiry warning or a blocked screen, contact your administrator immediately to renew the plan.</p>
+    </div>
+  </div>
+
+  <!-- USERS -->
+  <div class="section" id="users">
+    <div class="section-title"><span class="emoji">👤</span> User Management</div>
+    <p style="color:var(--muted); margin-bottom:20px;">Add staff accounts so each person logs in with their own credentials. Only the <span class="role role-owner">Owner</span> can manage users.</p>
+
+    <div class="card">
+      <h3>Adding a Staff Member</h3>
+      <div class="steps" style="margin-top:12px;">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Go to Settings → Users</h4><p>Tap "Add Staff".</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Enter Details</h4><p>Name, phone number (used for login), password, and role.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Select Role</h4><p>Manager / Pharmacist / Cashier — each has different permissions (see Roles table above).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <div class="tip-title">💡 PIN Login</div>
+      <p>After first password login, each user is prompted to set a 4-digit PIN for faster future logins. PINs expire after inactivity and require re-login with password.</p>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section" id="faq">
+    <div class="section-title"><span class="emoji">❓</span> Frequently Asked Questions</div>
+
+    <details class="faq-item">
+      <summary class="faq-q">I see an amber or red banner at the top of the screen — what does it mean?</summary>
+      <div class="faq-a">This is a subscription expiry warning. An amber banner means your subscription expires within 14 days; a red banner means it expires within 7 days. Tap ✕ to dismiss it for the day. Contact your administrator to renew the plan before it expires.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">The app is showing a "Subscription Expired" or "Subscription Required" screen — what do I do?</summary>
+      <div class="faq-a">Your subscription has expired or hasn't been set up yet. The app is blocked until the administrator renews the plan. Your local data is completely safe and will be accessible again once the subscription is renewed. Contact your MedSync administrator immediately.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">The camera doesn't open when I tap "Open Camera"?</summary>
+      <div class="faq-a">Tap the "Open Camera" button and the native iOS photo picker will open. You can then take a new photo or choose from your library. If it still doesn't work, check that camera permissions are granted for MedSync Pro in iOS Settings → Privacy → Camera.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">I scanned an invoice but items show wrong GST%?</summary>
+      <div class="faq-a">The AI reads GST from the invoice using this priority order: (1) direct GST% column, (2) CGST%+SGST%, (3) IGST%, (4) inline text, (5) back-calculation from amounts, (6) HSN code lookup. You can manually correct any GST% on the review screen before applying. Valid Indian GST slabs are 0, 5, 12, 18, 28%.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">When I create a new supplier during purchase entry, my data disappears?</summary>
+      <div class="faq-a">This is handled automatically. After creating a supplier, you'll be returned to the purchase form with the new supplier pre-selected and all your line items intact. If data disappears, it means the purchase form was completely reset — check that you're using the "Add Supplier" button within the purchase form (not navigating to Suppliers separately).</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How does CGST/SGST vs IGST work?</summary>
+      <div class="faq-a">If the supplier's state matches your pharmacy's state — the purchase is intra-state — CGST + SGST apply (each at half the GST rate). If the supplier is from a different state, it's inter-state and IGST applies at the full rate. MedSync Pro calculates this automatically based on the states you've set on your pharmacy and each supplier.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How do I record opening stock for medicines I already have?</summary>
+      <div class="faq-a">Go to Suppliers → Edit the relevant supplier → tap "Add Stock" in the Opening Stock section. Enter your existing medicines as you would a normal purchase. These entries are marked as "Opening Stock" — they add to your inventory but do not increase the supplier's outstanding balance (use the Opening Balance field for that instead).</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Can I use MedSync Pro without internet?</summary>
+      <div class="faq-a">Yes. All core features — POS billing, purchase entry, inventory, and reports — work fully offline. Data is stored locally on your device. The only features requiring internet are: AI invoice scanning and subscription validation on app startup (subscription status is cached, so brief offline periods are fine).</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How do I export data for my CA / GST filing?</summary>
+      <div class="faq-a">Go to Reports → select the relevant GST report (GSTR-1 or GSTR-3B) → set the date range → tap Export CSV. The exported file can be imported into Tally, or sent to your CA. Schedule H/X registers are also available for drug inspector compliance.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">What does the "rate" field mean vs "MRP" vs "S.Rate" in purchases?</summary>
+      <div class="faq-a"><strong>Purchase Rate</strong> = what you pay the distributor (cost price). <strong>MRP</strong> = Maximum Retail Price printed on the pack. <strong>Selling Rate (S.Rate)</strong> = the price at which you sell to customers (usually ≤ MRP). When the AI scans an invoice that has both a "Rate" column and an "MRP" column, the "Rate" is treated as the selling rate automatically.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">How do I backup my data?</summary>
+      <div class="faq-a">Go to Settings → Backup & Restore → "Create Backup". A JSON file is exported containing all your data. Save this file to iCloud or share it to your email. To restore, tap "Restore from File" and select the backup file. Note: restoring overwrites all current data.</div>
+    </details>
+
+    <details class="faq-item">
+      <summary class="faq-q">Can I have multiple users on the same device?</summary>
+      <div class="faq-a">Yes. The Owner adds staff accounts in Settings → Users. Each person logs in with their phone number and password. All users share the same data on the device. Role-based permissions control what each user can see and do.</div>
+    </details>
+  </div>
+
+  <!-- TROUBLESHOOTING -->
+  <div class="section" id="troubleshooting">
+    <div class="section-title"><span class="emoji">🔧</span> Troubleshooting</div>
+
+    <div class="card">
+      <h3>AI Scan is slow or times out</h3>
+      <p>The scan should complete within 10–15 seconds. If it times out: (1) Check your internet connection. (2) Try with a clearer, better-lit photo. (3) Wait 30 seconds and retry.</p>
+    </div>
+
+    <div class="card">
+      <h3>PDF download doesn't work</h3>
+      <p>On iOS, PDFs are shared via the iOS Share Sheet (not downloaded directly). Tap the download/share button — an iOS Share Sheet will appear. You can save to Files, send via WhatsApp, email, etc.</p>
+    </div>
+
+    <div class="card">
+      <h3>Stock quantity seems wrong</h3>
+      <p>Check Inventory → tap the medicine → view batch details and stock history. Every stock change (purchase, sale, return, adjustment) is logged. If you find a discrepancy, use Stock Adjustment with reason "Count Correction" to fix it.</p>
+    </div>
+
+    <div class="card">
+      <h3>Bill print fails</h3>
+      <p>Ensure the Bluetooth printer is paired in iOS Settings → Bluetooth before opening the app. Go to Settings → Printer → Test Print to verify the connection. The printer must be within Bluetooth range.</p>
+    </div>
+
+    <div class="card">
+      <h3>App shows "Subscription Expired" or "Access Blocked" on startup</h3>
+      <p>Your subscription has lapsed or been suspended by the administrator. Your local data is safe. Contact your MedSync administrator to renew or reactivate the plan — the app will resume normally on next launch after renewal.</p>
+    </div>
+
+    <div class="card">
+      <h3>App shows "Device Limit Reached"</h3>
+      <p>Your pharmacy's device quota is full. The screen will list the registered devices. Tap "Replace this device" next to the one you want to swap out. Contact your administrator if you need to increase the device limit.</p>
+    </div>
+
+    <div class="card">
+      <h3>App crashes or freezes</h3>
+      <p>Force-quit and reopen the app. Data is saved locally and nothing is lost. If the problem persists, go to Settings → Backup → create a backup, then delete and reinstall the app.</p>
+    </div>
+
+    <div class="tip success" style="margin-top:8px;">
+      <div class="tip-title">✅ Need More Help?</div>
+      <p>Contact support at <strong>support@medsyncpro.com</strong> with a description of the issue and your device model / iOS version.</p>
+    </div>
+  </div>
+
+  <div style="height:60px;"></div>
+</main>
+</div>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('.section[id]');
+  const links = document.querySelectorAll('.sidebar a[href^="#"]');
+  function onScroll() {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
